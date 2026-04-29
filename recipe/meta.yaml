@@ -1,0 +1,51 @@
+{% set name = "azure-mgmt-resource-deploymentscripts" %}
+{% set version = "1.0.0b1" %}
+
+package:
+  name: {{ name }}
+  version: {{ version }}
+
+source:
+  url: https://pypi.org/packages/source/{{ name[0] }}/{{ name }}/azure_mgmt_resource_deploymentscripts-{{ version }}.tar.gz
+  sha256: 566d855953e949bb2b34cb43e1e73054aaa79281c74613b745ffddb82c802375
+
+build:
+  number: 0
+  script: {{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+  skip: true  # [py<39]
+  
+requirements:
+  host:
+    - python
+    - pip
+    - setuptools
+    - wheel
+  run:
+    - python
+    - isodate >=0.6.1
+    - typing-extensions >=4.6.0
+    - azure-common >=1.1
+    - azure-mgmt-core >=1.5.0
+
+test:
+  imports:
+    - azure.mgmt.resource.deploymentscripts
+    - azure.mgmt.resource.deploymentscripts._utils
+  commands:
+    - pip check
+  requires:
+    - pip
+
+about:
+  home: https://github.com/Azure/azure-sdk-for-python
+  summary: Microsoft Azure Resource Deploymentscripts Management Client Library for Python
+  license: MIT
+  license_file: LICENSE
+  license_family: MIT
+  description: Microsoft Azure Resource Deploymentscripts Management Client Library for Python
+  dev_url: https://github.com/Azure/azure-sdk-for-python
+  doc_url: https://github.com/Azure/azure-sdk-for-python
+
+extra:
+  recipe-maintainers:
+    - and300u250w
